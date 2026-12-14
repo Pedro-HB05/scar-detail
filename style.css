@@ -187,6 +187,10 @@ textarea:focus-visible {
 }
 
 .menu .menu-agendar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
     padding: 10px 18px;
     border-radius: 999px;
     background: var(--cor-primaria);
@@ -497,11 +501,18 @@ textarea:focus-visible {
     background: rgba(30, 136, 229, 0.04);
 }
 
+.servico-subitem-destaque {
+    border-top: 3px solid var(--cor-primaria-clara);
+    border-color: rgba(66, 165, 245, 0.26);
+    border-top-color: var(--cor-primaria-clara);
+    background: linear-gradient(180deg, rgba(30, 136, 229, 0.09), rgba(255, 255, 255, 0.02) 60%);
+}
+
 .servico-subitem-titulo {
     display: flex;
     align-items: center;
     gap: 10px;
-    margin-bottom: 10px;
+    margin-bottom: 14px;
 }
 
 .servico-subitem-titulo i {
@@ -515,17 +526,26 @@ textarea:focus-visible {
     font-weight: 600;
 }
 
-.servico-subitem-desc {
-    margin-bottom: 20px;
+.subtitulo-suave {
+    color: var(--cor-texto-suave);
+    font-weight: 400;
+}
+
+.subtitulo-destaque {
+    color: var(--cor-primaria-clara);
+    font-weight: 600;
+}
+
+.servico-subitem-incluso {
+    margin-bottom: 14px;
     color: var(--cor-texto-suave);
     font-size: 0.88rem;
-    line-height: 1.55;
+    font-style: italic;
 }
 
 .servico-lista-etapas {
     display: grid;
     gap: 12px;
-    margin-top: auto;
     list-style: none;
 }
 
@@ -548,7 +568,72 @@ textarea:focus-visible {
     font-size: 0.8rem;
 }
 
-/* Lavagem Detalhada - Destaque Especial */
+.detalhada-nivel-card .servico-lista-etapas li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.detalhada-nivel-card .servico-lista-etapas li > i {
+    margin-top: 4px;
+    flex-shrink: 0;
+    font-size: 0.82rem;
+}
+
+.detalhada-nivel-card .servico-lista-etapas li strong {
+    display: inline;
+}
+
+/* Grade de preços dentro dos cards */
+.preco-mini-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 22px;
+}
+
+.servico-subitem-card .preco-mini-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.preco-mini-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 12px 8px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    background: rgba(8, 11, 16, 0.72);
+    text-align: center;
+}
+
+.preco-mini-item span {
+    color: var(--cor-texto-suave);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.preco-mini-item strong {
+    color: #ffffff;
+    font-size: 0.96rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.preco-mini-destaque .preco-mini-item {
+    border-color: rgba(66, 165, 245, 0.25);
+}
+
+.preco-mini-destaque .preco-mini-item strong {
+    color: var(--cor-primaria-clara);
+}
+
+/* Lavagem Detalhada - Destaque Especial (Bronze, Prata e Ouro) */
 .servico-bloco-destaque {
     position: relative;
     border-color: rgba(66, 165, 245, 0.38);
@@ -579,81 +664,180 @@ textarea:focus-visible {
     color: var(--cor-primaria-clara);
 }
 
-.detalhamento-etapas-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px;
-    margin: 28px 0 24px;
-}
-
-.detalhamento-item {
+.detalhada-niveis {
     display: flex;
-    align-items: flex-start;
-    gap: 16px;
-    padding: 18px;
-    border: 1px solid rgba(255, 255, 255, 0.06);
-    border-radius: 12px;
-    background: rgba(255, 255, 255, 0.02);
+    flex-direction: column;
+    gap: 20px;
 }
 
-.detalhamento-item-full {
-    grid-column: 1 / -1;
+.detalhada-nivel-card {
+    display: flex;
+    flex-direction: column;
+    padding: clamp(20px, 3vw, 28px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-left-width: 4px;
+    border-radius: 14px;
+    background: rgba(11, 15, 22, 0.65);
+    transition: transform var(--transicao), border-color var(--transicao), box-shadow var(--transicao);
 }
 
-.detalhamento-item-icone {
-    display: grid;
-    flex: 0 0 42px;
-    width: 42px;
-    height: 42px;
-    place-items: center;
-    border-radius: 10px;
-    background: rgba(30, 136, 229, 0.16);
-    color: var(--cor-primaria-clara);
-    font-size: 1.1rem;
+.detalhada-nivel-card:hover {
+    transform: translateY(-2px);
 }
 
-.detalhamento-item h5 {
-    margin-bottom: 4px;
-    color: #ffffff;
-    font-size: 0.98rem;
-    font-weight: 600;
-}
-
-.detalhamento-item p {
-    color: var(--cor-texto-suave);
-    font-size: 0.86rem;
-    line-height: 1.5;
-}
-
-/* Caixa O Resultado */
-.resultado-destaque-box {
+.detalhada-nivel-topo {
     display: flex;
     align-items: center;
-    gap: 20px;
-    margin-top: 24px;
-    padding: 22px 26px;
-    border: 1px solid rgba(66, 165, 245, 0.32);
-    border-radius: 14px;
-    background: linear-gradient(90deg, rgba(30, 136, 229, 0.2), rgba(22, 27, 34, 0.6));
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
 }
 
-.resultado-destaque-icone {
-    flex-shrink: 0;
-    font-size: 2.2rem;
-    line-height: 1;
-}
-
-.resultado-destaque-texto h4 {
-    margin-bottom: 4px;
-    color: #ffffff;
-    font-size: 1.1rem;
+.detalhada-nivel-topo h4 {
+    font-size: 1.2rem;
     font-weight: 700;
 }
 
-.resultado-destaque-texto p {
-    color: #e5e5e5;
-    font-size: 0.92rem;
-    line-height: 1.55;
+.nivel-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+/* Bronze */
+.nivel-bronze {
+    border-left-color: #f59e0b;
+}
+
+.nivel-bronze:hover {
+    border-color: rgba(245, 158, 11, 0.4);
+    border-left-color: #f59e0b;
+}
+
+.nivel-bronze .detalhada-nivel-topo h4,
+.nivel-bronze .servico-lista-etapas li > i {
+    color: #f59e0b;
+}
+
+.badge-bronze {
+    border: 1px solid rgba(245, 158, 11, 0.4);
+    background: rgba(245, 158, 11, 0.16);
+    color: #fbbf24;
+}
+
+/* Prata */
+.nivel-prata {
+    border-left-color: #cbd5e1;
+}
+
+.nivel-prata:hover {
+    border-color: rgba(203, 213, 225, 0.4);
+    border-left-color: #cbd5e1;
+}
+
+.nivel-prata .detalhada-nivel-topo h4,
+.nivel-prata .servico-lista-etapas li > i {
+    color: #e2e8f0;
+}
+
+.badge-prata {
+    border: 1px solid rgba(203, 213, 225, 0.35);
+    background: rgba(203, 213, 225, 0.14);
+    color: #e2e8f0;
+}
+
+/* Ouro */
+.nivel-ouro {
+    border-color: rgba(250, 204, 21, 0.24);
+    border-left-color: #facc15;
+    background: linear-gradient(135deg, rgba(250, 204, 21, 0.09), rgba(11, 15, 22, 0.8) 55%);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.32);
+}
+
+.nivel-ouro:hover {
+    border-color: rgba(250, 204, 21, 0.5);
+    border-left-color: #facc15;
+}
+
+.nivel-ouro .detalhada-nivel-topo h4,
+.nivel-ouro .servico-lista-etapas li > i {
+    color: #facc15;
+}
+
+.nivel-ouro .preco-mini-item {
+    border-color: rgba(250, 204, 21, 0.22);
+}
+
+.nivel-ouro .preco-mini-item strong {
+    color: #fde047;
+}
+
+.badge-ouro {
+    border: 1px solid rgba(250, 204, 21, 0.45);
+    background: rgba(250, 204, 21, 0.18);
+    color: #fde047;
+}
+
+/* Serviços Avulsos */
+.avulsos-lista {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.avulso-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 20px 22px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.02);
+    transition: border-color var(--transicao), background var(--transicao);
+}
+
+.avulso-item:hover {
+    border-color: rgba(66, 165, 245, 0.28);
+    background: rgba(30, 136, 229, 0.04);
+}
+
+.avulso-destaque-azul {
+    border-left: 4px solid var(--cor-primaria-clara);
+}
+
+.avulso-destaque-ouro {
+    border-left: 4px solid #facc15;
+}
+
+.avulso-info h4 {
+    margin-bottom: 4px;
+    color: #ffffff;
+    font-size: 1.02rem;
+    font-weight: 600;
+}
+
+.avulso-info p {
+    color: var(--cor-texto-suave);
+    font-size: 0.84rem;
+    line-height: 1.45;
+}
+
+.avulso-preco {
+    flex-shrink: 0;
+    padding: 8px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 999px;
+    background: rgba(8, 11, 16, 0.72);
+    color: #ffffff;
+    font-size: 0.9rem;
+    font-weight: 700;
+    white-space: nowrap;
 }
 
 /* Tabela de Preços Seção e Badges */
@@ -679,6 +863,14 @@ textarea:focus-visible {
     color: var(--cor-primaria-clara) !important;
 }
 
+.linha-ouro {
+    background: rgba(250, 204, 21, 0.08);
+}
+
+.linha-ouro th {
+    color: #fde047 !important;
+}
+
 .tabela-badge {
     display: inline-block;
     margin-left: 8px;
@@ -691,6 +883,24 @@ textarea:focus-visible {
     letter-spacing: 0.04em;
     text-transform: uppercase;
     vertical-align: middle;
+}
+
+.tabela-badge-bronze {
+    background: rgba(245, 158, 11, 0.22);
+    color: #fbbf24;
+    border: 1px solid rgba(245, 158, 11, 0.45);
+}
+
+.tabela-badge-prata {
+    background: rgba(203, 213, 225, 0.18);
+    color: #e2e8f0;
+    border: 1px solid rgba(203, 213, 225, 0.4);
+}
+
+.tabela-badge-ouro {
+    background: rgba(250, 204, 21, 0.22);
+    color: #fde047;
+    border: 1px solid rgba(250, 204, 21, 0.5);
 }
 
 .tabela-precos-wrapper {
@@ -732,18 +942,15 @@ textarea:focus-visible {
 }
 
 .tabela-precos tbody th {
-    min-width: 215px;
+    min-width: 225px;
     color: #ffffff;
     font-size: 0.94rem;
 }
 
 .tabela-precos tbody td {
     color: #e9e9e9;
-    white-space: nowrap;
-}
-
-.tabela-precos tbody td:not(:first-of-type) {
     font-weight: 700;
+    white-space: nowrap;
 }
 
 .tabela-precos tbody tr:last-child th,
@@ -761,6 +968,52 @@ textarea:focus-visible {
 
 .tabela-precos i {
     margin-right: 4px;
+    color: var(--cor-primaria-clara);
+}
+
+.tabela-avulsos-resumo {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 20px;
+}
+
+.tabela-avulsos-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 16px 14px;
+    border: 1px solid var(--cor-borda);
+    border-radius: 14px;
+    background: var(--cor-card);
+    text-align: center;
+}
+
+.tabela-avulsos-item span {
+    color: var(--cor-texto-suave);
+    font-size: 0.8rem;
+}
+
+.tabela-avulsos-item strong {
+    color: #ffffff;
+    font-size: 0.96rem;
+    font-weight: 700;
+}
+
+.localizacao-nota {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 24px;
+    color: var(--cor-texto-suave);
+    font-size: 0.92rem;
+    text-align: center;
+}
+
+.localizacao-nota i {
     color: var(--cor-primaria-clara);
 }
 
@@ -990,73 +1243,6 @@ body.lightbox-aberto {
 ================================================== */
 .contato-conteudo {
     max-width: 780px;
-}
-
-.agendamento-online {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 24px;
-    padding: clamp(24px, 5vw, 34px);
-    border: 1px solid rgba(66, 165, 245, 0.35);
-    border-radius: var(--raio);
-    background: linear-gradient(135deg, rgba(30, 136, 229, 0.16), rgba(255, 255, 255, 0.03));
-    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.24);
-}
-
-.agendamento-online-texto {
-    display: flex;
-    align-items: center;
-    gap: 18px;
-}
-
-.agendamento-online-icone {
-    display: grid;
-    flex: 0 0 58px;
-    width: 58px;
-    height: 58px;
-    place-items: center;
-    border-radius: 16px;
-    background: var(--cor-primaria);
-    color: #ffffff;
-    font-size: 1.5rem;
-}
-
-.agendamento-online h3 {
-    margin-bottom: 4px;
-    font-size: 1.2rem;
-}
-
-.agendamento-online p {
-    max-width: 390px;
-    color: var(--cor-texto-suave);
-    font-size: 0.9rem;
-}
-
-.agendamento-online .botao {
-    flex-shrink: 0;
-}
-
-.agendamento-divisor {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    margin: 28px 0;
-    color: var(--cor-texto-suave);
-    font-size: 0.82rem;
-    text-align: center;
-}
-
-.agendamento-divisor::before,
-.agendamento-divisor::after {
-    content: "";
-    flex: 1;
-    height: 1px;
-    background: var(--cor-borda);
-}
-
-.agendamento-divisor span {
-    flex-shrink: 0;
 }
 
 .formulario {
@@ -1324,12 +1510,12 @@ body.lightbox-aberto {
         grid-template-columns: 1fr;
     }
 
-    .detalhamento-etapas-grid {
+    .avulsos-lista {
         grid-template-columns: 1fr;
     }
 
-    .detalhamento-item-full {
-        grid-column: auto;
+    .tabela-avulsos-resumo {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
@@ -1371,25 +1557,18 @@ body.lightbox-aberto {
         gap: 14px;
     }
 
-    .resultado-destaque-box {
+    .preco-mini-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .avulso-item {
         flex-direction: column;
-        text-align: center;
-        gap: 14px;
-        padding: 20px 18px;
+        align-items: flex-start;
+        gap: 12px;
     }
 
-    .agendamento-online,
-    .agendamento-online-texto {
-        flex-direction: column;
-        text-align: center;
-    }
-
-    .agendamento-online .botao {
-        width: 100%;
-    }
-
-    .agendamento-divisor {
-        gap: 10px;
+    .tabela-avulsos-resumo {
+        grid-template-columns: 1fr;
     }
 
     .tabela-precos-wrapper {
